@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import './SearchBox.css';
@@ -34,8 +34,8 @@ const SearchBox = ({ updateInfo }) => {
   };
 
   const handleSubmit = async (evt) => {
+    evt.preventDefault();
     try {
-      evt.preventDefault();
       setError(false);
       const newInfo = await getWeatherInfo();
       updateInfo(newInfo);
@@ -46,8 +46,9 @@ const SearchBox = ({ updateInfo }) => {
   };
 
   return (
-    <div>
+    <div className="SearchBox">
       <h3>Search for the weather</h3>
+
       <form onSubmit={handleSubmit}>
         <TextField
           id="city"
@@ -57,9 +58,18 @@ const SearchBox = ({ updateInfo }) => {
           value={city}
           onChange={(e) => setCity(e.target.value)}
         />
-        <br /><br />
-        <Button variant="contained" type="submit">Search</Button>
-        {error && <p style={{ color: "red" }}>No such place Exist</p>}
+
+        <div style={{ marginTop: "20px" }}>
+          <Button variant="contained" type="submit">
+            Search
+          </Button>
+        </div>
+
+        {error && (
+          <p style={{ color: "red", marginTop: "10px" }}>
+            No such place Exist
+          </p>
+        )}
       </form>
     </div>
   );
